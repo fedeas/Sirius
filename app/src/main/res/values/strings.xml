@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">QuizViolence</string>
+    <string name="EnterName">Enter Name</string>
+    <string name="Name">Name</string>
+</resources>
