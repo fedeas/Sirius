@@ -1,15 +1,16 @@
 package com.example.quizviolence
+import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
-import org.w3c.dom.Text
 
 class MainActivity : AppCompatActivity(),View.OnClickListener {
     private lateinit var button1: Button
@@ -30,6 +31,13 @@ class MainActivity : AppCompatActivity(),View.OnClickListener {
         button1.setOnClickListener(this)
         buttonE.setOnClickListener(this)
         buttonG.setOnClickListener(this)
+
+        val parentLayout = findViewById<View>(android.R.id.content)
+        parentLayout.setOnTouchListener { _, _ ->
+            hideKeyboard()
+            false
+        }
+
         }
 
     override fun onClick(p0: View?) {
@@ -40,7 +48,7 @@ class MainActivity : AppCompatActivity(),View.OnClickListener {
                     Toast.makeText(this,"Please enter Name",Toast.LENGTH_SHORT).show()
                 }
                 else{
-                    val intent = Intent(this, QuestionMenu::class.java)
+                    val intent = Intent(this, QuestionMenuEnglish::class.java)
                     intent.putExtra(Consts.USER_NAME,text.text.toString())
                     startActivity(intent)
                     finish()
@@ -54,7 +62,13 @@ class MainActivity : AppCompatActivity(),View.OnClickListener {
                 startActivity(intent)
                 finish()
             }
+            else ->{
+
+            }
         }
     }
-
+    private fun hideKeyboard() {
+        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(text.windowToken, 0)
+    }
 }
