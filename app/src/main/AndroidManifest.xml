@@ -30,6 +30,11 @@
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize"/>
         <activity
+            android:name=".MainActivityGreek"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
             android:name=".QuestionMenu"
             android:exported="true"
             android:screenOrientation="portrait"

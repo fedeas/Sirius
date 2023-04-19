@@ -8,13 +8,41 @@
     android:background="@drawable/ic_bg"
     android:orientation="vertical"
     tools:context=".MainActivity">
-
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="right">
+    <ImageButton
+        android:id="@+id/tv_languageE"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="top|right"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:layout_marginRight="25dp"
+        android:background="@drawable/ic_england"
+        >
+    </ImageButton>
+    <ImageButton
+        android:id="@+id/tv_languageG"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="top|right"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:layout_marginRight="25dp"
+        android:background="@drawable/ic_greek"
+        >
+    </ImageButton>
+</LinearLayout>
     <TextView
         android:id="@+id/tv_app_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="QuizApp"
+        android:text="Serius, a serious knowledge game"
         android:gravity="center"
+        android:layout_marginTop="30dp"
         android:layout_marginBottom="30dp"
         android:textSize="25sp"
         android:textStyle="bold"
@@ -40,7 +68,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Welcome to the quiz"
+                android:text="Welcome to Serius"
                 android:textColor="#363A43"
                 android:textSize="30sp"
                 android:textStyle="bold"/>
