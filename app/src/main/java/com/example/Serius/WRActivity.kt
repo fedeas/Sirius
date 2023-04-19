@@ -1,4 +1,4 @@
-package com.example.quizviolence
+package com.example.Serius
 
 import android.content.Intent
 import android.graphics.Typeface
@@ -7,10 +7,13 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
+import android.view.Window
+import android.view.WindowManager
 import android.widget.*
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.example.quizviolence.R
 
 class WRActivity: AppCompatActivity(), View.OnClickListener  {
     private var mCurrentPos: Int = 1
@@ -38,6 +41,9 @@ class WRActivity: AppCompatActivity(), View.OnClickListener  {
     @RequiresApi(Build.VERSION_CODES.N)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestWindowFeature(Window.FEATURE_NO_TITLE)
+        this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        supportActionBar?.hide();
         setContentView(R.layout.activity_w_r_questions)
         view_timer=findViewById(R.id.view_timer)
         mUserName=intent.getStringExtra(Consts.USER_NAME)
@@ -139,7 +145,7 @@ class WRActivity: AppCompatActivity(), View.OnClickListener  {
         for (option in options){
             option.setTextColor(0xFF7A8089.toInt())
             option.typeface= Typeface.DEFAULT
-            option.background= ContextCompat.getDrawable(this,R.drawable.default_option_boarder_bg)
+            option.background= ContextCompat.getDrawable(this, R.drawable.default_option_boarder_bg)
         }
     }
 

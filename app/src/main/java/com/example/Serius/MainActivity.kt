@@ -1,4 +1,6 @@
-package com.example.quizviolence
+package com.example.Serius
+
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
@@ -11,12 +13,14 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import com.example.quizviolence.R
 
 class MainActivity : AppCompatActivity(),View.OnClickListener {
     private lateinit var button1: Button
     private lateinit var buttonG: ImageButton
     private lateinit var buttonE: ImageButton
     private lateinit var text: TextView
+    @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -68,7 +72,7 @@ class MainActivity : AppCompatActivity(),View.OnClickListener {
         }
     }
     private fun hideKeyboard() {
-        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
         imm.hideSoftInputFromWindow(text.windowToken, 0)
     }
 }

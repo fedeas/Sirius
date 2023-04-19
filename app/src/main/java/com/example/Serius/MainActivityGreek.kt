@@ -1,4 +1,4 @@
-package com.example.quizviolence
+package com.example.Serius
 import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
@@ -11,6 +11,7 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import com.example.quizviolence.R
 
 class MainActivityGreek : AppCompatActivity(),View.OnClickListener {
     private lateinit var button1: Button

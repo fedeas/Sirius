@@ -1,4 +1,4 @@
-package com.example.quizviolence
+package com.example.Serius
 
 data class WRQuestion (
     val id:Int,
