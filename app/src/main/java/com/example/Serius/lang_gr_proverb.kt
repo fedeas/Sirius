@@ -15,11 +15,11 @@ import android.widget.*
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import com.example.quizviolence.R
 
-class QuizQuestions : AppCompatActivity(), View.OnClickListener {
+class lang_gr_proverb : AppCompatActivity(), View.OnClickListener {
     private var mCurrentPos: Int = 1
-    private var mQuestionsList: ArrayList<Question>?= null
+
+    var mQuestionsList= ArrayList<greekLangB>()
     private var mSelectedOptionPos: Int = 0
     private var mCorrectAns: Int=0
     private var mUserName: String?= null
@@ -31,7 +31,7 @@ class QuizQuestions : AppCompatActivity(), View.OnClickListener {
     private lateinit var textView2: TextView
     private lateinit var textView3: TextView
     private lateinit var textView4: TextView
-    private lateinit var image1: ImageView
+    private lateinit var textView5: TextView
     private lateinit var button1: Button
     private lateinit var view_timer: Chronometer
     var startTime: Long = 0
@@ -47,7 +47,7 @@ class QuizQuestions : AppCompatActivity(), View.OnClickListener {
         requestWindowFeature(Window.FEATURE_NO_TITLE)
         this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         supportActionBar?.hide();
-        setContentView(R.layout.activity_quiz_questions)
+        setContentView(R.layout.multiple_gr)
         view_timer=findViewById(R.id.view_timer)
         mUserName=intent.getStringExtra(Consts.USER_NAME)
         progress1 = findViewById(R.id.tv_progress)
@@ -57,9 +57,8 @@ class QuizQuestions : AppCompatActivity(), View.OnClickListener {
         textView2 = findViewById(R.id.tv_option_two)
         textView3 = findViewById(R.id.tv_option_three)
         textView4 = findViewById(R.id.tv_option_four)
-        image1 = findViewById(R.id.iv_image)
+        textView5 = findViewById(R.id.tv_option_five)
         button1= findViewById(R.id.btn_submit)
-        mQuestionsList = Consts.getQuestions()
         setQuestion()
         button1.setOnClickListener(null)
     }
@@ -74,25 +73,47 @@ class QuizQuestions : AppCompatActivity(), View.OnClickListener {
         view_timer.base = elapsedRealtime() + 30000
         view_timer.start()
         startTime = System.currentTimeMillis()
+
+
+        val dbHelper = MyDatabaseHelper(applicationContext)
+        mQuestionsList= dbHelper.getgrLangproverb()
+
         val questionListNew = mQuestionsList!![mCurrentPos - 1]
+        textView3?.visibility=View.VISIBLE
+        textView4?.visibility=View.VISIBLE
+        textView5?.visibility=View.VISIBLE
         textView1.setOnClickListener(this)
         textView2.setOnClickListener(this)
         textView3.setOnClickListener(this)
         textView4.setOnClickListener(this)
+        textView5.setOnClickListener(this)
         defaultOptionView()
         if (mCurrentPos > mQuestionsList!!.size) {
-            button1.text = "Finish"
+            button1.text = "ΤΕΡΜΑΤΙΣΜΟΣ"
         } else {
-            button1.text = "Submit"
+            button1.text = "καταχωρηση"
         }
         progressBar1.progress = mCurrentPos
+        progressBar1.max = mQuestionsList!!.size
         progress1.text = "$mCurrentPos" + "/" + progressBar1.max
         question1.text = questionListNew.question
-        image1.setImageResource(questionListNew.image)
         textView1.text = questionListNew.optionOne
         textView2.text = questionListNew.optionTwo
-        textView3.text = questionListNew.optionThree
-        textView4.text = questionListNew.optionFour
+        if (questionListNew.optionThree == ""){
+            textView3?.visibility=View.GONE
+        }else{
+            textView3?.text = questionListNew.optionThree
+        }
+        if (questionListNew.optionFour == ""){
+            textView4?.visibility=View.GONE
+        }else{
+            textView4?.text = questionListNew.optionFour
+        }
+        if (questionListNew.optionFive == ""){
+            textView5?.visibility=View.GONE
+        }else{
+            textView5?.text = questionListNew.optionFive
+        }
         view_timer.onChronometerTickListener =
             Chronometer.OnChronometerTickListener { chronometer ->
                 remainingTime = chronometer.base - SystemClock.elapsedRealtime()
@@ -102,6 +123,7 @@ class QuizQuestions : AppCompatActivity(), View.OnClickListener {
                     textView2.setOnClickListener(null)
                     textView3.setOnClickListener(null)
                     textView4.setOnClickListener(null)
+                    textView5.setOnClickListener(null)
                     view_timer.stop()
                     quizMusic.stop()
                     wrongAns = MediaPlayer.create(this, R.raw.p_wrong)
@@ -111,7 +133,7 @@ class QuizQuestions : AppCompatActivity(), View.OnClickListener {
                     if (lifes == 0) {
                         val life_image = findViewById<ImageView>(R.id.life1)
                         life_image.setImageResource(R.drawable.ic_empty)
-                        val intent = Intent(this, ResultActivity::class.java)
+                        val intent = Intent(this, ResultGr_lang::class.java)
                         intent.putExtra(Consts.USER_NAME, mUserName)
                         intent.putExtra(Consts.TIMER_LEFT, totaltime)
                         intent.putExtra(Consts.CORRECT_ANSWERS, mCorrectAns)
@@ -128,21 +150,21 @@ class QuizQuestions : AppCompatActivity(), View.OnClickListener {
                     }
                     ansView(question!!.correctAns, R.drawable.correct_option_boarder_bg)
                     if (mCurrentPos == mQuestionsList!!.size) {
-                        button1.text = "Finish"
+                        button1.text = "ΤΕΡΜΑΤΙΣΜΟΣ"
                     } else {
-                        button1.text = "Next Question"
+                        button1.text = "ΕΠΟΜΕΝΗ ΕΡΩΤΗΣΗ"
                     }
                     mSelectedOptionPos = 0
                 }
             }
-        }
+    }
     private fun defaultOptionView(){
         val options=ArrayList<TextView>()
         options.add(0,textView1)
         options.add(1,textView2)
         options.add(2,textView3)
         options.add(3,textView4)
-
+        options.add(4,textView5)
         for (option in options){
             option.setTextColor(0xFF7A8089.toInt())
             option.typeface= Typeface.DEFAULT
@@ -153,101 +175,110 @@ class QuizQuestions : AppCompatActivity(), View.OnClickListener {
     @SuppressLint("SuspiciousIndentation")
     @RequiresApi(Build.VERSION_CODES.N)
     override fun onClick(p0: View?) {
+        wrongAns = MediaPlayer.create(this, R.raw.p_wrong)
+        rightAns = MediaPlayer.create(this, R.raw.p_right)
         val question = mQuestionsList?.get(mCurrentPos - 1)
-            when (p0?.id) {
-                textView1.id -> {
-                    button1.setOnClickListener(this)
-                    selectedOptionView(textView1, 1)
-                }
-                textView2.id -> {
-                    button1.setOnClickListener(this)
-                    selectedOptionView(textView2, 2)
-                }
-                textView3.id -> {
-                    button1.setOnClickListener(this)
-                    selectedOptionView(textView3, 3)
-                }
-                textView4.id -> {
-                    button1.setOnClickListener(this)
-                    selectedOptionView(textView4, 4)
-                }
-                button1.id -> {
-                    textView1.setOnClickListener(null)
-                    textView2.setOnClickListener(null)
-                    textView3.setOnClickListener(null)
-                    textView4.setOnClickListener(null)
-                    if (mSelectedOptionPos == 0) {
-                                mCurrentPos++
-                                when {
-                                    mCurrentPos <= mQuestionsList!!.size -> {
-                                        setQuestion()
-                                    }
-                                    else -> {
-                                        val intent = Intent(this, ResultActivity::class.java)
-                                        intent.putExtra(Consts.USER_NAME, mUserName)
-                                        intent.putExtra(Consts.TIMER_LEFT, totaltime)
-                                        intent.putExtra(Consts.CORRECT_ANSWERS, mCorrectAns)
-                                        intent.putExtra(Consts.TOTAL_QUESTIONS, mQuestionsList!!.size)
-                                        startActivity(intent)
-                                    }
+        when (p0?.id) {
+            textView1.id -> {
+                button1.setOnClickListener(this)
+                selectedOptionView(textView1, 1)
+            }
+            textView2.id -> {
+                button1.setOnClickListener(this)
+                selectedOptionView(textView2, 2)
+            }
+            textView3.id -> {
+                button1.setOnClickListener(this)
+                selectedOptionView(textView3, 3)
+            }
+            textView4.id -> {
+                button1.setOnClickListener(this)
+                selectedOptionView(textView4, 4)
+            }
+            textView5.id -> {
+                button1.setOnClickListener(this)
+                selectedOptionView(textView5, 5)
+            }
+            button1.id -> {
+                textView1.setOnClickListener(null)
+                textView2.setOnClickListener(null)
+                textView3.setOnClickListener(null)
+                textView4.setOnClickListener(null)
+                textView5.setOnClickListener(null)
+                if (mSelectedOptionPos == 0) {
+                    mCurrentPos++
+                    when {
+                        mCurrentPos <= mQuestionsList!!.size -> {
+                            wrongAns.stop()
+                            rightAns.stop()
+                            setQuestion()
+                        }
+                        else -> {
+                            val intent = Intent(this, ResultGr_lang::class.java)
+                            intent.putExtra(Consts.USER_NAME, mUserName)
+                            intent.putExtra(Consts.TIMER_LEFT, totaltime)
+                            intent.putExtra(Consts.CORRECT_ANSWERS, mCorrectAns)
+                            intent.putExtra(Consts.TOTAL_QUESTIONS, mQuestionsList!!.size)
+                            startActivity(intent)
+                        }
+                    }
+                } else {
+                    if (button1.text == "καταχωρηση") {
+                        if (question!!.correctAns != mSelectedOptionPos) {
+                            ansView(mSelectedOptionPos, R.drawable.wrong_option_boarder_bg)
+                            view_timer.stop()
+                            quizMusic.stop()
+                            wrongAns = MediaPlayer.create(this, R.raw.p_wrong)
+                            wrongAns.start()
+                            lifes -= 1
+                            if (lifes == 0) {
+                                val life_image = findViewById<ImageView>(R.id.life1)
+                                life_image.setImageResource(R.drawable.ic_empty)
+                                val intent = Intent(this, ResultGr_lang::class.java)
+                                intent.putExtra(Consts.USER_NAME, mUserName)
+                                intent.putExtra(Consts.TIMER_LEFT, totaltime)
+                                intent.putExtra(Consts.CORRECT_ANSWERS, mCorrectAns)
+                                intent.putExtra(Consts.TOTAL_QUESTIONS, mQuestionsList!!.size)
+                                startActivity(intent)
+                            }
+                            if (lifes == 2) {
+                                val life_image = findViewById<ImageView>(R.id.life3)
+                                life_image.setImageResource(R.drawable.ic_empty)
+                            }
+                            if (lifes == 1) {
+                                val life_image = findViewById<ImageView>(R.id.life2)
+                                life_image.setImageResource(R.drawable.ic_empty)
+                            }
+                        } else {
+                            view_timer.stop()
+                            quizMusic.stop()
+                            rightAns = MediaPlayer.create(this, R.raw.p_right)
+                            rightAns.start()
+                            mCorrectAns++
+                            totaltime += System.currentTimeMillis() - startTime
+                            if (mCorrectAns % 5 == 0) {
+                                lifes += 1
+                                if (lifes == 2) {
+                                    val life_image = findViewById<ImageView>(R.id.life2)
+                                    life_image.setImageResource(R.drawable.ic_full)
                                 }
-                            } else {
-                                if (button1.text == "Submit") {
-                                    if (question!!.correctAns != mSelectedOptionPos) {
-                                        ansView(mSelectedOptionPos, R.drawable.wrong_option_boarder_bg)
-                                        view_timer.stop()
-                                        quizMusic.stop()
-                                        wrongAns = MediaPlayer.create(this, R.raw.p_wrong)
-                                        wrongAns.start()
-                                        lifes -= 1
-                                        if (lifes == 0) {
-                                            val life_image = findViewById<ImageView>(R.id.life1)
-                                            life_image.setImageResource(R.drawable.ic_empty)
-                                            val intent = Intent(this, ResultActivity::class.java)
-                                            intent.putExtra(Consts.USER_NAME, mUserName)
-                                            intent.putExtra(Consts.TIMER_LEFT, totaltime)
-                                            intent.putExtra(Consts.CORRECT_ANSWERS, mCorrectAns)
-                                            intent.putExtra(Consts.TOTAL_QUESTIONS, mQuestionsList!!.size)
-                                            startActivity(intent)
-                                        }
-                                        if (lifes == 2) {
-                                            val life_image = findViewById<ImageView>(R.id.life3)
-                                            life_image.setImageResource(R.drawable.ic_empty)
-                                        }
-                                        if (lifes == 1) {
-                                            val life_image = findViewById<ImageView>(R.id.life2)
-                                            life_image.setImageResource(R.drawable.ic_empty)
-                                        }
-                                    } else {
-                                view_timer.stop()
-                                quizMusic.stop()
-                                rightAns = MediaPlayer.create(this, R.raw.p_right)
-                                rightAns.start()
-                                mCorrectAns++
-                                totaltime += System.currentTimeMillis() - startTime
-                                if (mCorrectAns % 5 == 0) {
-                                    lifes += 1
-                                    if (lifes == 2) {
-                                        val life_image = findViewById<ImageView>(R.id.life2)
-                                        life_image.setImageResource(R.drawable.ic_full)
-                                    }
-                                    if (lifes == 3) {
-                                        val life_image = findViewById<ImageView>(R.id.life3)
-                                        life_image.setImageResource(R.drawable.ic_full)
-                                    }
+                                if (lifes == 3) {
+                                    val life_image = findViewById<ImageView>(R.id.life3)
+                                    life_image.setImageResource(R.drawable.ic_full)
                                 }
                             }
-                            ansView(question.correctAns, R.drawable.correct_option_boarder_bg)
                         }
-
-                        if (mCurrentPos == mQuestionsList!!.size) {
-                            button1.text = "Finish"
-                        } else {
-                            button1.text = "Next Question"
-                        }
-                        mSelectedOptionPos = 0
+                        ansView(question.correctAns, R.drawable.correct_option_boarder_bg)
                     }
+
+                    if (mCurrentPos == mQuestionsList!!.size) {
+                        button1.text = "ΤΕΡΜΑΤΙΣΜΟΣ"
+                    } else {
+                        button1.text = "ΕΠΟΜΕΝΗ ΕΡΩΤΗΣΗ"
+                    }
+                    mSelectedOptionPos = 0
                 }
+            }
         }
     }
     private fun ansView(answer:Int,drawableView: Int){
@@ -264,6 +295,9 @@ class QuizQuestions : AppCompatActivity(), View.OnClickListener {
             4 ->{
                 textView4.background = ContextCompat.getDrawable(this,drawableView)
             }
+            5 ->{
+                textView5.background = ContextCompat.getDrawable(this,drawableView)
+            }
         }
 
     }
@@ -273,5 +307,8 @@ class QuizQuestions : AppCompatActivity(), View.OnClickListener {
         tv.setTextColor(0xFF363A43.toInt())
         tv.setTypeface(tv.typeface,Typeface.BOLD)
         tv.background=ContextCompat.getDrawable(this,R.drawable.selected_option_boarder_bg)
+    }
+    override fun onBackPressed() {
+        // do nothing or display a message if you want
     }
 }

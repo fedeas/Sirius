@@ -16,11 +16,103 @@
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
-            android:name="com.example.Serius.QuizQuestions"
+            android:name="com.example.Serius.multiple_gr"
             android:exported="true"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.example.Serius.MainActivity"
+            android:name="com.example.Serius.playS_gr"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.LeaderE_en"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.LeaderE_gr"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.lang_gr_en"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.lang_gr_gr"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.lang_gr_en_proverb"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.lang_gr_en_semantics"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.lang_gr_en_spell"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.lang_gr_proverb"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.lang_gr_semantics"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.lang_gr_spell"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.ResultEu_en"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.ResultEu_gr"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.ResultGr_gr"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.ResultGr_en"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.ResultGr_lang"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.ResultGr_lang_en"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.LeaderG_gr"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.LeaderG_en"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.LeaderL_gr"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.playS_en"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.europeanHistory_gr"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.europeanHistory_en"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.example.Serius.loginactivity_en"
             android:exported="true"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize">
@@ -30,22 +122,37 @@
         </intent-filter>
         </activity>
         <activity
-            android:name="com.example.Serius.WRActivity"
+            android:name="com.example.Serius.multiple_en"
             android:exported="true"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize"/>
         <activity
-            android:name="com.example.Serius.MainActivityGreek"
+            android:name="com.example.Serius.create_gr"
             android:exported="true"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize"/>
         <activity
-            android:name="com.example.Serius.QuestionMenu"
+            android:name="com.example.Serius.create_en"
             android:exported="true"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize"/>
         <activity
-            android:name="com.example.Serius.QuestionMenuEnglish"
+            android:name="com.example.Serius.LeaderL_en"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name="com.example.Serius.loginactivity_gr"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name="com.example.Serius.menu_gr"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name="com.example.Serius.menu_en"
             android:exported="true"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize">

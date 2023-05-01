@@ -7,34 +7,34 @@
     android:gravity="center"
     android:background="@drawable/ic_bg"
     android:orientation="vertical"
-    tools:context=".MainActivity">
+    tools:context=".loginactivity_en">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="right">
-        <ImageButton
+        <Button
             android:id="@+id/tv_languageE"
             android:layout_width="60dp"
             android:layout_height="60dp"
             android:layout_gravity="top|right"
             android:scaleType="fitCenter"
+            android:text="EN"
             android:adjustViewBounds="true"
-            android:layout_marginRight="25dp"
-            android:background="@drawable/ic_england"
+            android:layout_marginRight="10dp"
             >
-        </ImageButton>
-        <ImageButton
+        </Button>
+        <Button
             android:id="@+id/tv_languageG"
             android:layout_width="60dp"
             android:layout_height="60dp"
             android:layout_gravity="top|right"
             android:scaleType="fitCenter"
             android:adjustViewBounds="true"
+            android:text="EL"
             android:layout_marginRight="25dp"
-            android:background="@drawable/ic_greek"
             >
-        </ImageButton>
+        </Button>
     </LinearLayout>
     <TextView
         android:id="@+id/tv_app_name"
@@ -77,7 +77,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Εισχωρίστε το Όνομα σας"
+                android:text="Εισχωρίστε το όνομα και τον κωδικό σας"
                 android:textColor="#7A8089"
                 android:textSize="16sp" />
 
@@ -95,7 +95,22 @@
                     android:textColor="#363A43"
                     android:textColorHint="#7A8089"
                     />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/et_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Κωδικός"
+                    android:inputType="textPassword"
+                    android:textColor="#363A43"
+                    android:textColorHint="#7A8089"
+                    />
             </com.google.android.material.textfield.TextInputLayout>
             <Button
                 android:id="@+id/btn_start"
@@ -103,7 +118,18 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:background="@color/design_default_color_primary"
-                android:text="Εκκίνηση"
+                android:text="Εισοδος"
+                android:textSize="18sp"
+                android:textColor="@android:color/white"
+                >
+            </Button>
+            <Button
+                android:id="@+id/btn_register"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@color/design_default_color_primary"
+                android:text="Εγγραφη"
                 android:textSize="18sp"
                 android:textColor="@android:color/white"
                 >

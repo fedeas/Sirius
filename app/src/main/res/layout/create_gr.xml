@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Title TextView -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Δημιουργία παιχνιδιού"
+        android:textSize="24sp"
+        android:textStyle="bold"/>
+
+    <!-- Question 1 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ερώτηση 1"/>
+
+    <EditText
+        android:id="@+id/q1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ερώτηση 1"
+        android:minHeight="48dp" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Απάντηση 1"/>
+
+    <EditText
+        android:id="@+id/a1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Απάντηση 1"
+        android:minHeight="48dp" />
+
+    <!-- Question 2 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Απάντηση 2"/>
+
+    <EditText
+        android:id="@+id/a2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Απάντηση 2"
+        android:minHeight="48dp" />
+
+    <!-- Question 3 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Απάντηση 3"/>
+
+    <EditText
+        android:id="@+id/a3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Απάντηση 3"
+        android:minHeight="48dp" />
+
+    <!-- Question 4 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Απάντηση 4"/>
+
+    <EditText
+        android:id="@+id/a4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Απάντηση 4"
+        android:minHeight="48dp" />
+
+    <!-- Question 5 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Απάντηση 5"/>
+
+    <EditText
+        android:id="@+id/a5"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Απάντηση 5"
+        android:minHeight="48dp" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Σωστή Απάντηση"/>
+
+    <EditText
+        android:id="@+id/ca"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Εισάγετε τη σωστή απάντηση σε μορφή αριθμού {1-2-3-4-5}"/>
+
+    <!-- Submit Button -->
+    <Button
+        android:id="@+id/btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Εισαγωγη"/>
+    <Button
+        android:id="@+id/btn_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Πισω"/>
+</LinearLayout>

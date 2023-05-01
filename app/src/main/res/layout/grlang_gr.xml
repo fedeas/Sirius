@@ -6,8 +6,7 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:background="@drawable/ic_bg"
-    android:orientation="vertical"
-    tools:context=".QuestionMenu">
+    android:orientation="vertical">
 
     <TextView
         android:id="@+id/tv_app_name"
@@ -32,42 +31,59 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="332dp"
+            android:layout_height="280dp"
             android:orientation="vertical"
             android:padding="16dp"
             tools:ignore="TextSizeCheck">
 
-            <TextView
+
+            <Button
+                android:id="@+id/gr_lang_proverb"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="Διαλέξετε τύπο ερωτήσεων Σωστό/Λάθος ή Πολλαπλής επιλογής"
-                android:textColor="#363A43"
-                android:textSize="25sp"
-                android:textStyle="bold" />
+                android:layout_marginBottom="10dp"
+                android:background="@color/design_default_color_primary"
+                android:text="Ελληνικες Παροιμιες"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                tools:ignore="VisualLintButtonSize"></Button>
 
-
+            <Button
+                android:id="@+id/greek_lang_spell"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="10dp"
+                android:background="@color/design_default_color_primary"
+                android:text="Ελληνικη ορθογραφια"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                tools:ignore="TouchTargetSizeCheck,VisualLintButtonSize" />
+            <Button
+                android:id="@+id/greek_lang_semantics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="10dp"
+                android:background="@color/design_default_color_primary"
+                android:text="ελληνικη σημασιολογια"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                tools:ignore="TouchTargetSizeCheck,VisualLintButtonSize" />
 
 
             <Button
-                android:id="@+id/btn_wr"
+                android:id="@+id/btn_back"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:background="@color/design_default_color_primary"
-                android:text="ΣΩΣΤΟ/ΛΑΘΟΣ"
-                android:textColor="@android:color/white"
-                android:textSize="18sp"></Button>
+                android:layout_marginBottom="10dp"
+                android:layout_marginTop="5dp"
 
-            <Button
-                android:id="@+id/btn_multiple"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
                 android:background="@color/design_default_color_primary"
-                android:text="ΠΟΛΛΑΠΛΗΣ"
+                android:text="Πισω"
                 android:textColor="@android:color/white"
-                android:textSize="18sp"></Button>
+                android:textSize="18sp"
+                tools:ignore="TouchTargetSizeCheck,VisualLintButtonSize" />
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

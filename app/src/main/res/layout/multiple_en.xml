@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    tools:context=".QuizQuestions">
+    tools:context=".multiple_gr">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,7 +18,7 @@
             android:layout_width="349dp"
             android:layout_height="wrap_content"
             android:layout_margin="10dp"
-            android:gravity="center"
+            android:gravity="left"
             android:text="Question"
             android:textColor="#363A43"
             android:textSize="22sp" />
@@ -30,13 +29,28 @@
             android:layout_marginTop="16dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
+            <RelativeLayout
+                android:layout_width="200dp"
+                android:layout_height="188dp"
+                android:orientation="vertical">
 
-            <ImageView
-                android:id="@+id/iv_image"
-                android:layout_width="155dp"
-                android:layout_height="118dp"
-                android:layout_margin="16dp"
-                android:src="@drawable/ic_bg" />
+                <ScrollView
+                    android:id="@+id/scrollView2"
+                    android:layout_width="213dp"
+                    android:layout_height="fill_parent"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/tv_explanation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="bottom"
+                        android:text="meaning"
+                        android:visibility="gone"
+                        android:textColor="#363A43"
+                        android:textSize="22sp" />
+                </ScrollView>
+            </RelativeLayout>
 
             <Chronometer
                 android:id="@+id/view_timer"
@@ -147,6 +161,18 @@
             android:textColor="#7A8089"
             android:textSize="18sp"
             android:text="q4"/>
+        <TextView
+            android:id="@+id/tv_option_five"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:background="@drawable/default_option_boarder_bg"
+            android:gravity="center"
+            android:padding="15dp"
+            android:textColor="#7A8089"
+            android:textSize="18sp"
+            android:text="q5"/>
+
 
         <Button
             android:id="@+id/btn_submit"

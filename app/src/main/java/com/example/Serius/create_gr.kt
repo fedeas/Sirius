@@ -1,0 +1,154 @@
+package com.example.Serius
+
+import android.content.ContentValues
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.view.Window
+import android.view.WindowManager
+import android.view.inputmethod.InputMethodManager
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+
+class create_gr: AppCompatActivity(), View.OnClickListener {
+
+
+    private lateinit var que1:EditText
+    private lateinit var ans1:EditText
+    private lateinit var ans2:EditText
+    private lateinit var ans3:EditText
+    private lateinit var ans4:EditText
+    private lateinit var ans5:EditText
+    private lateinit var correctAns:EditText
+    private lateinit var btn1:Button
+    private lateinit var btn2:Button
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        requestWindowFeature(Window.FEATURE_NO_TITLE)
+        this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        supportActionBar?.hide()
+        setContentView(R.layout.create_gr)
+        que1 = findViewById(R.id.q1)
+        ans1 = findViewById(R.id.a1)
+        ans2 = findViewById(R.id.a2)
+        ans3 = findViewById(R.id.a3)
+        ans4 = findViewById(R.id.a4)
+        ans5 = findViewById(R.id.a5)
+        correctAns = findViewById(R.id.ca)
+        btn1 = findViewById(R.id.btn)
+        btn1.setOnClickListener(this)
+        btn2 = findViewById(R.id.btn_back)
+        btn2.setOnClickListener(this)
+        val parentLayout = findViewById<View>(android.R.id.content)
+        parentLayout.setOnTouchListener { _, _ ->
+            hideKeyboard()
+            false
+        }
+    }
+
+    override fun onClick(p0: View?) {
+        when (p0?.id) {
+            btn1.id -> {
+                if (que1.text.isNullOrEmpty()) {
+                    Toast.makeText(this, "Παρακαλώ εισάγετε την ερώτηση", Toast.LENGTH_SHORT).show()
+                } else {
+                    if (ans1.text.isNullOrEmpty()) {
+                        Toast.makeText(this, "Παρακαλώ εισάγετε την πρώτη απάντηση", Toast.LENGTH_SHORT)
+                            .show()
+                    } else {
+                        if (ans2.text.isNullOrEmpty()) {
+                            Toast.makeText(
+                                this,
+                                "Παρακαλώ εισάγετε την δεύτερη απάντηση",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        } else {
+                            if (correctAns.text.isEmpty()) {
+                                Toast.makeText(
+                                    this,
+                                    "Παρακαλώ εισάγετε τον αριθμό σωστής απάντησης",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val dbHelper = MyDatabaseHelper(this).writableDatabase
+                                val values= ContentValues().apply{
+                                    put("question",que1.text.toString())
+                                    put("optionOne",ans1.text.toString())
+                                    put("optionTwo",ans2.text.toString())
+                                    put("correctAns",correctAns.text.toString())
+                                    put("name",Consts.USER_NAME)
+                                }
+                                if (ans3.text.isNullOrEmpty()) {
+                                    values.putNull("optionThree")
+                                } else {
+                                    values.put("optionThree",ans3.text.toString())
+                                }
+                                if (ans4.text.isNullOrEmpty()) {
+                                    values.putNull("optionFour")
+                                } else {
+                                    values.put("optionFour",ans4.text.toString())
+                                }
+                                if (ans5.text.isNullOrEmpty()) {
+                                    values.putNull("optionFive")
+                                } else {
+                                    values.put("optionFive",ans5.text.toString())
+                                }
+                                val cursor = dbHelper.query(
+                                    "create_new_gr",
+                                    arrayOf("id"),
+                                    "question = ? AND name = ?",
+                                    arrayOf(que1.text.toString(), Consts.USER_NAME),
+                                    null,
+                                    null,
+                                    null
+                                )
+
+                                if (cursor.moveToFirst()) {
+                                    // the question and name already exist in the database, update the existing row
+                                    val id = cursor.getLong(cursor.getColumnIndexOrThrow("id"))
+                                    dbHelper.update("create_new_gr", values, "id = ?", arrayOf(id.toString()))
+                                    Toast.makeText(
+                                        this,
+                                        "Έγινε ενημέρωση της ερώτησης",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                } else {
+                                    // the question and name do not exist in the database, insert a new row
+                                    dbHelper.insert("create_new_gr", null, values)
+                                    Toast.makeText(
+                                        this,
+                                        "Η εισαγωγή ερώτησης ήταν επιτυχής",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+            btn2.id -> {
+                val intent = Intent(this, menu_gr::class.java)
+                startActivity(intent)
+                finish()
+            }
+        }
+
+    }
+    private fun hideKeyboard() {
+        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(que1.windowToken, 0)
+        imm.hideSoftInputFromWindow(ans1.windowToken, 0)
+        imm.hideSoftInputFromWindow(ans2.windowToken, 0)
+        imm.hideSoftInputFromWindow(ans3.windowToken, 0)
+        imm.hideSoftInputFromWindow(ans4.windowToken, 0)
+        imm.hideSoftInputFromWindow(ans5.windowToken, 0)
+        imm.hideSoftInputFromWindow(correctAns.windowToken, 0)
+    }
+    override fun onBackPressed() {
+        // do nothing or display a message if you want
+    }
+}
