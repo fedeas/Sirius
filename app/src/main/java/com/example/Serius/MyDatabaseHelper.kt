@@ -1118,7 +1118,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
             put("correctAns","1")
         }
         val values84= ContentValues().apply{
-            put("question", "Συνώνυμο του \"πρπηλακίζω\" είναι το:")
+            put("question", "Συνώνυμο του \"προπηλακίζω\" είναι το:")
             put("optionOne","Α. βιαιοπραγώ")
             put("optionTwo","Β. συκοφαντώ")
             put("optionThree","Γ. εξυβρίζω")
