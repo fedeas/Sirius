@@ -52,7 +52,7 @@ class LeaderL_gr: AppCompatActivity(), View.OnClickListener {
     override fun onClick(p0: View?) {
         when (p0?.id) {
             button1.id ->{
-                startActivity(Intent(this,menu_gr::class.java))
+                startActivity(Intent(this,ResultGr_lang::class.java))
             }
         }
     }

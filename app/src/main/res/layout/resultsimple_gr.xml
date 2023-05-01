@@ -57,7 +57,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@android:color/primary_text_light"
-        android:text="Αποσυνδεση"
+        android:text="Πισω"
         android:textSize="18sp"
         android:textStyle="bold"/>
 

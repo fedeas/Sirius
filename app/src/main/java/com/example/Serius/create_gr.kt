@@ -73,54 +73,71 @@ class create_gr: AppCompatActivity(), View.OnClickListener {
                                     Toast.LENGTH_SHORT
                                 ).show()
                             } else {
-                                val dbHelper = MyDatabaseHelper(this).writableDatabase
-                                val values= ContentValues().apply{
-                                    put("question",que1.text.toString())
-                                    put("optionOne",ans1.text.toString())
-                                    put("optionTwo",ans2.text.toString())
-                                    put("correctAns",correctAns.text.toString())
-                                    put("name",Consts.USER_NAME)
-                                }
-                                if (ans3.text.isNullOrEmpty()) {
-                                    values.putNull("optionThree")
-                                } else {
-                                    values.put("optionThree",ans3.text.toString())
-                                }
-                                if (ans4.text.isNullOrEmpty()) {
-                                    values.putNull("optionFour")
-                                } else {
-                                    values.put("optionFour",ans4.text.toString())
-                                }
-                                if (ans5.text.isNullOrEmpty()) {
-                                    values.putNull("optionFive")
-                                } else {
-                                    values.put("optionFive",ans5.text.toString())
-                                }
-                                val cursor = dbHelper.query(
-                                    "create_new_gr",
-                                    arrayOf("id"),
-                                    "question = ? AND name = ?",
-                                    arrayOf(que1.text.toString(), Consts.USER_NAME),
-                                    null,
-                                    null,
-                                    null
-                                )
+                                if (correctAns.text.length == 1) {
+                                    val number = correctAns.text.toString().toIntOrNull()
+                                    if (number != null) {
+                                        val dbHelper = MyDatabaseHelper(this).writableDatabase
+                                        val values= ContentValues().apply{
+                                            put("question",que1.text.toString())
+                                            put("optionOne",ans1.text.toString())
+                                            put("optionTwo",ans2.text.toString())
+                                            put("correctAns",correctAns.text.toString())
+                                            put("name",Consts.USER_NAME)
+                                        }
+                                        if (ans3.text.isNullOrEmpty()) {
+                                            values.putNull("optionThree")
+                                        } else {
+                                            values.put("optionThree",ans3.text.toString())
+                                        }
+                                        if (ans4.text.isNullOrEmpty()) {
+                                            values.putNull("optionFour")
+                                        } else {
+                                            values.put("optionFour",ans4.text.toString())
+                                        }
+                                        if (ans5.text.isNullOrEmpty()) {
+                                            values.putNull("optionFive")
+                                        } else {
+                                            values.put("optionFive",ans5.text.toString())
+                                        }
+                                        val cursor = dbHelper.query(
+                                            "create_new_gr",
+                                            arrayOf("id"),
+                                            "question = ? AND name = ?",
+                                            arrayOf(que1.text.toString(), Consts.USER_NAME),
+                                            null,
+                                            null,
+                                            null
+                                        )
 
-                                if (cursor.moveToFirst()) {
-                                    // the question and name already exist in the database, update the existing row
-                                    val id = cursor.getLong(cursor.getColumnIndexOrThrow("id"))
-                                    dbHelper.update("create_new_gr", values, "id = ?", arrayOf(id.toString()))
-                                    Toast.makeText(
-                                        this,
-                                        "Έγινε ενημέρωση της ερώτησης",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                                        if (cursor.moveToFirst()) {
+                                            // the question and name already exist in the database, update the existing row
+                                            val id = cursor.getLong(cursor.getColumnIndexOrThrow("id"))
+                                            dbHelper.update("create_new_gr", values, "id = ?", arrayOf(id.toString()))
+                                            Toast.makeText(
+                                                this,
+                                                "Η ερώτηση ενημερώθηκε επιτυχώς",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        } else {
+                                            // the question and name do not exist in the database, insert a new row
+                                            dbHelper.insert("create_new_gr", null, values)
+                                            Toast.makeText(
+                                                this,
+                                                "Η ερώτηση καταχωρήθηκε επιτυχώς",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        }
+                                    } else {
+                                        Toast.makeText(
+                                            this,
+                                            "Παρακαλώ εισάγετε τον αριθμό της σωστής απάντησης",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
                                 } else {
-                                    // the question and name do not exist in the database, insert a new row
-                                    dbHelper.insert("create_new_gr", null, values)
                                     Toast.makeText(
                                         this,
-                                        "Η εισαγωγή ερώτησης ήταν επιτυχής",
+                                        "Παρακαλώ εισάγετε μόνο ενα αριθμό για τη σωστή απάντηση ",
                                         Toast.LENGTH_SHORT
                                     ).show()
                                 }

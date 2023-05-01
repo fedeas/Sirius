@@ -7,6 +7,7 @@ import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class menu_gr : AppCompatActivity(), View.OnClickListener {
@@ -64,9 +65,26 @@ class menu_gr : AppCompatActivity(), View.OnClickListener {
                 finish()
             }
             button5.id ->{
-                val intent = Intent(this, playS_gr::class.java)
-                startActivity(intent)
-                finish()
+                val db = MyDatabaseHelper(applicationContext).writableDatabase
+                // Assuming you have already opened a writable database connection
+                val tableName = "create_new_gr"
+
+                val cursor = db.rawQuery("SELECT COUNT(*) FROM $tableName", null)
+
+                cursor.moveToFirst()
+
+                val count = cursor.getInt(0)
+
+                cursor.close()
+
+                if (count == 0) {
+                    Toast.makeText(this,"Δεν έχετε δημιουργήσει κάποιο παιχνίδι ακόμα", Toast.LENGTH_SHORT).show()
+                } else {
+                    val intent = Intent(this, playS_gr::class.java)
+                    startActivity(intent)
+                    finish()
+                }
+
             }
             button6.id ->{
                 startActivity(Intent(this,loginactivity_gr::class.java))

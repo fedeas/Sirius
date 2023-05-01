@@ -7,6 +7,7 @@ import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class menu_en : AppCompatActivity(), View.OnClickListener {
@@ -60,9 +61,26 @@ class menu_en : AppCompatActivity(), View.OnClickListener {
                 finish()
             }
             button4.id ->{
-                val intent = Intent(this, playS_en::class.java)
-                startActivity(intent)
-                finish()
+                val db = MyDatabaseHelper(applicationContext).writableDatabase
+                // Assuming you have already opened a writable database connection
+                val tableName = "create_new_en"
+
+                val cursor = db.rawQuery("SELECT COUNT(*) FROM $tableName", null)
+
+                cursor.moveToFirst()
+
+                val count = cursor.getInt(0)
+
+                cursor.close()
+
+                if (count == 0) {
+                    Toast.makeText(this,"You haven't created any sessions yet", Toast.LENGTH_SHORT).show()
+                } else {
+                    val intent = Intent(this, playS_en::class.java)
+                    startActivity(intent)
+                    finish()
+                }
+
             }
             button5.id -> {
                 startActivity(Intent(this,loginactivity_en::class.java))

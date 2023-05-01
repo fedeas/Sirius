@@ -79,54 +79,71 @@ class create_en: AppCompatActivity(), View.OnClickListener {
                                 ).show()
                             }
                             else {
-                                val dbHelper = MyDatabaseHelper(this).writableDatabase
-                                val values= ContentValues().apply{
-                                    put("question",que1.text.toString())
-                                    put("optionOne",ans1.text.toString())
-                                    put("optionTwo",ans2.text.toString())
-                                    put("correctAns",correctAns.text.toString())
-                                    put("name",Consts.USER_NAME)
-                                }
-                                if (ans3.text.isNullOrEmpty()) {
-                                    values.putNull("optionThree")
-                                } else {
-                                    values.put("optionThree",ans3.text.toString())
-                                }
-                                if (ans4.text.isNullOrEmpty()) {
-                                    values.putNull("optionFour")
-                                } else {
-                                    values.put("optionFour",ans4.text.toString())
-                                }
-                                if (ans5.text.isNullOrEmpty()) {
-                                    values.putNull("optionFive")
-                                } else {
-                                    values.put("optionFive",ans5.text.toString())
-                                }
-                                val cursor = dbHelper.query(
-                                    "create_new_en",
-                                    arrayOf("id"),
-                                    "question = ? AND name = ?",
-                                    arrayOf(que1.text.toString(), Consts.USER_NAME),
-                                    null,
-                                    null,
-                                    null
-                                )
+                                if (correctAns.text.length == 1) {
+                                    val number = correctAns.text.toString().toIntOrNull()
+                                    if (number != null) {
+                                        val dbHelper = MyDatabaseHelper(this).writableDatabase
+                                        val values= ContentValues().apply{
+                                            put("question",que1.text.toString())
+                                            put("optionOne",ans1.text.toString())
+                                            put("optionTwo",ans2.text.toString())
+                                            put("correctAns",correctAns.text.toString())
+                                            put("name",Consts.USER_NAME)
+                                        }
+                                        if (ans3.text.isNullOrEmpty()) {
+                                            values.putNull("optionThree")
+                                        } else {
+                                            values.put("optionThree",ans3.text.toString())
+                                        }
+                                        if (ans4.text.isNullOrEmpty()) {
+                                            values.putNull("optionFour")
+                                        } else {
+                                            values.put("optionFour",ans4.text.toString())
+                                        }
+                                        if (ans5.text.isNullOrEmpty()) {
+                                            values.putNull("optionFive")
+                                        } else {
+                                            values.put("optionFive",ans5.text.toString())
+                                        }
+                                        val cursor = dbHelper.query(
+                                            "create_new_en",
+                                            arrayOf("id"),
+                                            "question = ? AND name = ?",
+                                            arrayOf(que1.text.toString(), Consts.USER_NAME),
+                                            null,
+                                            null,
+                                            null
+                                        )
 
-                                if (cursor.moveToFirst()) {
-                                    // the question and name already exist in the database, update the existing row
-                                    val id = cursor.getLong(cursor.getColumnIndexOrThrow("id"))
-                                    dbHelper.update("create_new_en", values, "id = ?", arrayOf(id.toString()))
-                                    Toast.makeText(
-                                        this,
-                                        "Question updated successfully",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                                        if (cursor.moveToFirst()) {
+                                            // the question and name already exist in the database, update the existing row
+                                            val id = cursor.getLong(cursor.getColumnIndexOrThrow("id"))
+                                            dbHelper.update("create_new_en", values, "id = ?", arrayOf(id.toString()))
+                                            Toast.makeText(
+                                                this,
+                                                "Question updated successfully",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        } else {
+                                            // the question and name do not exist in the database, insert a new row
+                                            dbHelper.insert("create_new_en", null, values)
+                                            Toast.makeText(
+                                                this,
+                                                "Question imported successfully",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        }
+                                    } else {
+                                        Toast.makeText(
+                                            this,
+                                            "Please enter the number of the correct answer",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
                                 } else {
-                                    // the question and name do not exist in the database, insert a new row
-                                    dbHelper.insert("create_new_en", null, values)
                                     Toast.makeText(
                                         this,
-                                        "Question imported successfully",
+                                        "Please enter only one number of the correct answer",
                                         Toast.LENGTH_SHORT
                                     ).show()
                                 }

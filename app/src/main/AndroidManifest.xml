@@ -16,6 +16,10 @@
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
+            android:name="com.example.Serius.ResultActivity_gr"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+        <activity
             android:name="com.example.Serius.multiple_gr"
             android:exported="true"
             android:screenOrientation="portrait" />

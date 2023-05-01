@@ -40,7 +40,7 @@
         android:id="@+id/tv_app_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Serius, a serious knowledge game"
+        android:text="Sirius, a serious knowledge game"
         android:gravity="center"
         android:layout_marginTop="30dp"
         android:layout_marginBottom="30dp"
@@ -68,7 +68,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Welcome to Serius"
+                android:text="Welcome to Sirius"
                 android:textColor="#363A43"
                 android:textSize="30sp"
                 android:textStyle="bold"/>

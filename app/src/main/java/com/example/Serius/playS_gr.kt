@@ -48,7 +48,7 @@ class playS_gr: AppCompatActivity(), View.OnClickListener  {
         requestWindowFeature(Window.FEATURE_NO_TITLE)
         this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         supportActionBar?.hide();
-        setContentView(R.layout.multiple_en)
+        setContentView(R.layout.multiple_gr)
         view_timer=findViewById(R.id.view_timer)
         mUserName=intent?.getStringExtra(Consts.USER_NAME)
         mPassword=intent?.getStringExtra(Consts.PASSWORD)
@@ -91,9 +91,9 @@ class playS_gr: AppCompatActivity(), View.OnClickListener  {
         textView5.setOnClickListener(this)
         defaultOptionView()
         if (mCurrentPos > mQuestionsList!!.size) {
-            button1.text = "Finish"
+            button1.text = "Τελος"
         } else {
-            button1.text = "Submit"
+            button1.text = "Καταχωριση"
         }
         progressBar1.progress = mCurrentPos
         progressBar1.max = mQuestionsList!!.size
@@ -135,6 +135,9 @@ class playS_gr: AppCompatActivity(), View.OnClickListener  {
                     if (lifes == 0) {
                         val life_image = findViewById<ImageView>(R.id.life1)
                         life_image.setImageResource(R.drawable.ic_empty)
+                        Consts.CORRECT_ANSWERS1=mCorrectAns.toString()
+                        Consts.TOTAL_QUESTIONS1=mQuestionsList!!.size.toString()
+                        Consts.TIMER_LEFT1=totaltime.toString()
                         val intent = Intent(this, ResultActivity_gr::class.java)
                         intent.putExtra(Consts.USER_NAME, mUserName)
                         intent.putExtra(Consts.TIMER_LEFT, totaltime)
@@ -152,9 +155,9 @@ class playS_gr: AppCompatActivity(), View.OnClickListener  {
                     }
                     ansView(question!!.correctAns, R.drawable.correct_option_boarder_bg)
                     if (mCurrentPos == mQuestionsList!!.size) {
-                        button1.text = "Finish"
+                        button1.text = "Τελος"
                     } else {
-                        button1.text = "Next Question"
+                        button1.text = "Επομενη ερωτηση"
                     }
                     mSelectedOptionPos = 0
                 }
@@ -216,6 +219,9 @@ class playS_gr: AppCompatActivity(), View.OnClickListener  {
                             setQuestion()
                         }
                         else -> {
+                            Consts.CORRECT_ANSWERS1=mCorrectAns.toString()
+                            Consts.TOTAL_QUESTIONS1=mQuestionsList!!.size.toString()
+                            Consts.TIMER_LEFT1=totaltime.toString()
                             val intent = Intent(this, ResultActivity_gr::class.java)
                             intent.putExtra(Consts.USER_NAME, mUserName)
                             intent.putExtra(Consts.TIMER_LEFT, totaltime)
@@ -225,7 +231,7 @@ class playS_gr: AppCompatActivity(), View.OnClickListener  {
                         }
                     }
                 } else {
-                    if (button1.text == "Submit") {
+                    if (button1.text == "Καταχωριση") {
                         if (question!!.correctAns != mSelectedOptionPos) {
                             ansView(mSelectedOptionPos, R.drawable.wrong_option_boarder_bg)
                             view_timer.stop()
@@ -236,6 +242,9 @@ class playS_gr: AppCompatActivity(), View.OnClickListener  {
                             if (lifes == 0) {
                                 val life_image = findViewById<ImageView>(R.id.life1)
                                 life_image.setImageResource(R.drawable.ic_empty)
+                                Consts.CORRECT_ANSWERS1=mCorrectAns.toString()
+                                Consts.TOTAL_QUESTIONS1=mQuestionsList!!.size.toString()
+                                Consts.TIMER_LEFT1=totaltime.toString()
                                 val intent = Intent(this, ResultActivity_gr::class.java)
                                 intent.putExtra(Consts.USER_NAME, mUserName)
                                 intent.putExtra(Consts.TIMER_LEFT, totaltime)
@@ -274,9 +283,9 @@ class playS_gr: AppCompatActivity(), View.OnClickListener  {
                     }
 
                     if (mCurrentPos == mQuestionsList!!.size) {
-                        button1.text = "Finish"
+                        button1.text = "Τελος"
                     } else {
-                        button1.text = "Next Question"
+                        button1.text = "Επομενη ερωτηση"
                     }
                     mSelectedOptionPos = 0
                 }

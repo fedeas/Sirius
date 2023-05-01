@@ -134,6 +134,10 @@ class multiple_en : AppCompatActivity(), View.OnClickListener {
                     if (lifes == 0) {
                         val life_image = findViewById<ImageView>(R.id.life1)
                         life_image.setImageResource(R.drawable.ic_empty)
+                        Consts.CORRECT_ANSWERS1=mCorrectAns.toString()
+                        Consts.TOTAL_QUESTIONS1=mQuestionsList!!.size.toString()
+                        Consts.TIMER_LEFT1=totaltime.toString()
+
                         val intent = Intent(this, ResultGr_en::class.java)
                         intent.putExtra(Consts.USER_NAME, mUserName)
                         intent.putExtra(Consts.TIMER_LEFT, totaltime)
@@ -215,6 +219,10 @@ class multiple_en : AppCompatActivity(), View.OnClickListener {
                             setQuestion()
                         }
                         else -> {
+                            Consts.CORRECT_ANSWERS1=mCorrectAns.toString()
+                            Consts.TOTAL_QUESTIONS1=mQuestionsList!!.size.toString()
+                            Consts.TIMER_LEFT1=totaltime.toString()
+
                             val intent = Intent(this, ResultGr_en::class.java)
                             intent.putExtra(Consts.USER_NAME, mUserName)
                             intent.putExtra(Consts.TIMER_LEFT, totaltime)
@@ -234,6 +242,10 @@ class multiple_en : AppCompatActivity(), View.OnClickListener {
                             if (lifes == 0) {
                                 val life_image = findViewById<ImageView>(R.id.life1)
                                 life_image.setImageResource(R.drawable.ic_empty)
+                                Consts.CORRECT_ANSWERS1=mCorrectAns.toString()
+                                Consts.TOTAL_QUESTIONS1=mQuestionsList!!.size.toString()
+                                Consts.TIMER_LEFT1=totaltime.toString()
+
                                 val intent = Intent(this, ResultGr_en::class.java)
                                 intent.putExtra(Consts.USER_NAME, mUserName)
                                 intent.putExtra(Consts.TIMER_LEFT, totaltime)

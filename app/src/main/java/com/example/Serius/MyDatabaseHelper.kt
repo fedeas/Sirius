@@ -485,7 +485,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "The 15th century is considered a milestone in the history of the West, as it marks the end of the Middle Ages and the beginnings of modernity. The Renaissance, the Reformation, overseas exploration and great discoveries changed the course of Western Europe. These changes led to the weakening of the feudal system and the theocratic character of European society, elements of the Middle Ages. At the end of the Middle Ages, the notion of the nation-state began to emerge, especially after the collapse of the great imperial units of Western Europe, but also following the gradual disintegration of feudalism which eventually resulted in the emergence of a central power, that of the ruler. The emergence of nation-states in the late 15th century is also fueled by the decline of the power of the Church. The notion of the natio-state favored the organization of human communities with new criteria such as prosperity, security, dignity and self-government of people."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -498,7 +498,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "Among the great changes of the West is the Renaissance, as a result of the economic development of cities and the new way of organizing society which in turn provoked new spiritual pursuits. The Renaissance began in Italy in the late Middle Ages and spread throughout Europe. More important representatives and at the same time pioneers of this new humanitarian spirit was Dante, Petrarch and Boccaccio. The progress of this era was the basis for the important achievements of science, letters and arts that followed. Renaissance as a cultural movement had a strong influence on the intellectual life of Europe, as the traditional values of medieval world were challenged.  Europe had now acquired a more anthropocentric character."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -511,7 +511,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "The Renaissance questioned the theocratic system imposed on the faithful by the Pope who had neglected his spiritual duties due to the excessive increase of his secular power and due to the conflicts with political leaders. Thus a crisis arose within the Roman Catholic Church which sparked religious controversy in Europe. This controversy resulted in the Reformation of the 16th century. The Reformation marked an era of change in the ecclesiastical affairs of Western Christianity, aimed at the consolidation and renewal of the Church which was no longer able to respond to the anxieties of the faithful. The Reformation provoked long and painful conflicts, as the leaders of the Roman Catholic Church tried to prevent the spread of the spirit of the Reformation by taking measures to defend the Catholic Church. The result of these measures was the Counter-Reformation, resulting in the division of Christianity into Orthodoxy, Roman Catholicism and Protestantism."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -524,7 +524,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "The Enlightenment is the spiritual and ideological movement that was born and matured in France but quickly spread throughout Europe and beyond. It dates from the end of the 17th century and culminates in the outbreak of the French Revolution in 1789. The trend for political, economic and social change, the development of critical thinking and science, the belief in human progress, are some of the most important expressions of the Enlightenment. The essence of the Enlightenment movement lies in the emergence of Right Reason (Logic) as a unique tool for the interpretation and analysis of societies. The Enlightenment challenged the traditional values of God, human existence, the universe, and largely revised or rejected them. This spiritual revolution had its roots in the Renaissance. The exponents of the new spirit, based on Logic, proposed solutions for the regeneration of society with the main and necessary condition being the protection of human dignity and the education of the people. The self-confidence of the ideas of the Enlightenment pushed and encouraged people to critically examine their world and change it, contributing to the manifestation of the French and Industrial Revolution and consequently the emergence of the Modern World."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -537,7 +537,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "The French Revolution was a social revolution that was one of the most important moments in the history, not only of France but of the whole of Europe. Organized by the rising bourgeoisie with the central motto Liberté, égalité, fraternité (\"Freedom-Equality-Fraternity\"). The French Revolution abolished the absolute monarchy in France, overthrowing the feudal system and the arbitrariness of the nobles. The causes of the French Revolution were economic, as all taxes were paid from the Third Class, political, since the bourgeois who paid the taxes were excluded from power and decision-making and social, as from the middle of the 18th century the living conditions of all of the Third Class were constantly deteriorating. Furthermore, the Enlightenment which had already created the right atmosphere for social and political reforms, also contributed to the manifestation of the Revolution. The French Revolution is a milestone for all countries and its principles still affect modern societies. It was the only one of the previous or subsequent revolutions on the European continent that had the character of a mass social revolution.  At the same time the French Revolution had a universal character, because its principles’ repercussions provoked uprisings not only in Europe but also abroad."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -550,7 +550,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "The world economy in the 19th century was formed mainly by the British Industrial Revolution that began at the end of the last century (1760-1770) and is considered a milestone in the course of humanity. The main features of the industrialization of production were the extensive use of new techniques and means (mainly the locomotive), the reduction of manual labour, the increase of production, the utilization of new forms of energy (mainly coal), the high growth rates and the concentration of workers in factories. Industrialization has not affected all European countries to the same degree, nor at the same pace. Until the middle of the 19th century it was limited to Great Britain, Northern and Eastern France, Belgium and in some areas on the banks of the Rhine and Northern Italy whilst it was also spread to other parts of Europe and the USA. The result of the Industrial Revolution was the economic growth, surplus capital and the consequent investment needs, the emergence of new social classes, while it caused an imbalance power between the countries of Europe as well as between Europe and the rest of the world."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -563,7 +563,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "Through the developments of the Industrial Revolution, a new social group emerged, the workers, who made industrial products, but who lived in miserable conditions. At the same time, the new way of economy's organization  (as a result of the Industrial Revolution) promoted an economic system known as the \"free market economy\" or capitalism, which allowed entrepreneurs to do whatever they saw necessary to make a profit. Thus individual interest was considered to be more important than social interest. In this context and in combination with the miserable living conditions, the exterminating and long hours of work, the workers were initially pushed to revolt and protest spontaneously, while later they formed trade unions, claiming satisfaction of their demands. The first trade unions that appeared in Britain in 1820 were not legal.  The workers’ employers as well as the European states' governments reacted profoundly. However, eventually they were forced to acknowledge the trade unions. From 1840 onward the governments of the industrialized states took the first measures to improve working conditions.  At the same time intense social problems gave birth to a series of theories known as socialism which emphasized the priority of social interest over the individual interest. The socialist movement aimed to completely replace the capitalist system."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -576,7 +576,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "In November 1799, after a coup, Napoleon was proclaimed Viceroy of the French Republic, while in 1804 he proclaimed himself Emperor of France. From 1805 to 1815 a series of victorious campaigns allowed the emperor to defeat all the great powers of Europe and impose his will on them. He caused enormous damage in European countries and millions of deaths as a results endless campaigns. He crushed the armies of the Germans, the Austrians, the Russians and their allies. Only the English could not be defeated. For the French he was the person who put an end to the anarchy of post-revolutionary France, organized public finances, founded the Bank of France and settled the public administration by issuing the Napoleonic Civil Code. He restructured education and inspired the young French to become France's proud citizens and soldiers of the nation. In 1805 he created the Kingdom of Italy and was crowned king, while in 1806 he began to organize the German space by founding the Rhine Federation. He modernized the countries in his sphere of influence, establishing political equality, religious freedom, the abolition of feudal practices and the development of modern forms of government. Napoleon's campaigns in Europe were the driving force behind Poland's independence and the unification of Italy and Germany."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -589,7 +589,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "Subsequent to the Congress of Vienna, the political status of the absolute monarchy reinstated in many European countries. Throughout Europe, however, various social groups demanded a constitution, equality, more privileges and national self-determination. These demands led to several revolutions in 1820, 1830 and 1848. Mostly in 1848 peoples and nations revolted in many European states and threatened the political and social status. Europe's prolonged economic, social and political crisis resulted in the revolutionary wave of 1848. However, not all revolutionaries chased the same goals. For example the French revolutionaries sought political freedom and better living conditions while in the Italian peninsula and the German states the revolutionaries pursued fervently the foundation of their own nation-state. Although national movements emerged in the German and Italian territories calling for a  unified liberal state, the peoples' efforts failed. Nevertheless, the revolutions of 1848, known as the \"Spring of Nations\" or the \"Springtime of the Peoples\", brought significant changes to European political reality, severely shaking the old order that had been restored with the Congress of Vienna."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -602,7 +602,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "For most of the 19th century there were many different states in the Italian Peninsula. Of these states the only ruled by an Italian monarch was the kingdom of Piedmont and Sardinia, on which the unification of the Italian states was largely based. In 1859-1860 areas of northern Italy were annexed by Piedmont. At the same time in southern Italy a revolution was declared aiming at uniting these areas with Piedmont as well. Thus in 1861 the unified kingdom of Italy was eventually formed. By 1870 the new Italian state was consolidated. On the other hand, in the 19th century two powerful states Austria and Prussia as well as many smaller states coexisted in the German territory. Bismarck, the prime minister (chancellor) of Prussia, sought to accelerate the unification of Germany. Therefore he engaged his country in a confrontation with Austria. In 1866 the Prussian troops defeated the Austrians, founding thus the North German Confederation dominated by Prussia. At the same time all other small independent states in the German territory agreed that in the event of war their armies would be ruled by the King of Prussia. In 1870 Bismarck provoked once again a war with France this time in which all Germans fought for their national unity. In 1871 the German rulers proclaimed the King of Prussia emperor of Germany, which led to the creation of an independent German state."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -615,7 +615,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "The term colonialism usually refers to the period 1870-1914 when the overseas expansion of the European states took place, as well as the expansion of the USA hegemony and to a lesser degree that of Japan. However, even before 1870 there had been a certain colonization of areas. For example, in the 16th century Europeans had established colonies in key parts of the world. However, in the 19th century the new form of colonialism included conquest operations, fierce colonial competition, wars and economic exploitation. In fact, in the 1890s, the term \"imperium\" (imperium, Latin: power) began to be widely used to express the colonial penetration of powerful powers. In 1914 the 80% of the world's countries was under the administrative, economic, political and cultural control of Europeans. The latter considered themselves superior to others and therefore they aspired to transmit the European morals, ideas, culture, institutions, technological achievements, the principles of the Christian religions etc. everywhere in the word. Moreover, they tried to exploit raw materials of the colonized regions, precious metals and stones and even to import food from the colonies back to Europe, while at the same time they tried to channel European industrial products to the colonies' markets. Additionally many Europeans settled in these colonies trying to gain economic power and prestige. The wealth of the colonies was plundered whilst the indigenous people were treated as if they were inferior and almost turned into slaves whilst their cultures were devaluated. In fact Europeans drained off the colonial territories and therefore the natives in many cases vigorously reacted and even revolted. Simultaneously competition amongst the colonialists themselves intensified. \r\nThe end of World War I marks the beginning of the decline of colonial regimes. Mohandas K. Gandhi (Mohandas K. Gandhi, 1869-1948) was indeed the symbol of the struggle against the colonialists. After World War II, the colonial empires began to disintegrate and many colonial states gained their independence. Sadly the newly formed countries were unable to organize an even political and economic life. The reasons for decolonization were military, economic political and ideological. The nationalist movements which emerged in the colonial countries cost the European states lives as well as money in order to maintain their armies. Many European governments became reluctant to jeopardize their own countries’ political stability."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -628,7 +628,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "World War I, also known as the Great War (French: Grande Guerre), as it was called before the outbreak of World War II, was a general clash of European Powers that lasted from July 1914 until 11 November 1918. Although it was a major intra-European conflict with the main fronts of the war in the Old Continent, the expansion of military operations beyond European borders, the active participation of colonial troops, and the involvement of American forces turned this war into a global one.\r\nThe defeat of the Central Powers called the Triple Alliance (i.e Germany, Austria-Hungary, Ottoman Empire and Bulgaria) by the Allied Powers, also called the Entente Powers (mainly Great Britain, France, from 1915 Italy, Russia till the beginning of 1918 and the USA from 1917 onward), on the one hand led to the collapse of four great empires and the radical changes in the map of Europe, and on the other to  the great Russian Revolution, and eventually to the foundation of the League of Nations. The causes of the war must be sought in the economic conditions of the time and the expansionist aspirations of various states, which resulted in a huge competition between them. At the same time, the French policy of \"revenge\", i.e. the desire of France to restore its prestige and regain Alsace and Lorraine (both lost in the Franco-German war of 1870 - 1871) triggered tension between France and Germany. Simultaneously Austria-Hungary was competitive towards Russia due to sovereignty in the Balkans. Russia, on the other hand, attempted to establish a route tο the Mediterranean Sea, supported the Pan-Slavic movement, and considered itself a natural protector of the Orthodox peoples of the Balkans. Naturally, Germany and Austria-Hungary opposed vigorously to Russia's aspirations.\r\nAt the end of the war nearly ten million soldiers were dead as a result of the regrettable hostilities that took placed. This number far exceeds the total number of soldiers who died in the wars of the last hundred years."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -641,7 +641,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "The social and economic turmoil that followed World War I severely destabilized the fledgling German republic as it was severely treated by the victors of the war; Germany lost all its colonies, was forced to disband its army almost completely and pay huge sums of money in means of reparation to the European countries. Germany was brought to its knees; foreign military forces would now be stationed inside the country, on its western border, to prevent a new invasion of Belgium or France. As a culmination to all these, Germany was forced to take full and exclusive moral and political responsibility for instigating the war (and therefore for all the deaths and disasters that followed) thus accepting a stigma before all of humanity. This humiliating attitude of the allies towards the defeated Germany naturally angered many Germans and created the conditions for Nazi propaganda to take root 15 years later, which, among other things, promised to punish Germany's enemies and give back to the German people its lost dignity. "
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -654,7 +654,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "The League of Nations (abbreviated as LON) was an International Organization established in 1920- immediately after the First World War- in Paris. It was founded on the initiative of the United States aiming at reconciling all states involved in the war. LON’s main principle was to maintain world peace and settle international disputes through negotiation. The League of Nations was a mechanism-institution aiming at promoting international cooperation whilst each member- state had the right to remain sovereign in regulating its internal affairs. Furthermore, all participant countries were equally represented in LON’s General Assembly. Member countries pledged to exchange information on armaments programs, to make the best efforts to improve working conditions in their countries, as well as to work together to control disease and slavery measures etc.\r\n Unfortunately the outbreak of World War II proved that the League had failed in its primary mission. After the end of World War II, the United Nations (UN) replaced the League of Nations, which was officially abolished in 1946."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -667,7 +667,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "The devastating war reparations imposed after World War I, combined with a generalized period of inflation rates in Europe in the 1920s - yet another direct impact of the catastrophic Word War I - led to a gradual rise of hyperinflation in German's economy. This hyper-inflationary period, combined with the effects of the Great Recession (which began in 1929) significantly undermined the stability of the German economy, depleting the personal savings of the middle class and causing mass unemployment\\r\\nThe hardships caused by the social and economic unrest in the aftermath of World War I, the burdensome conditions of peace forced by the winners, the efforts of Western European powers to marginalize Germany, and the undue fear of the German middle class to a possible communist \\\"invasion\\\",  led to the formation of many far-right political parties in Germany. The same factors turned the German people into a more authoritarian political direction, a form of leadership that the German electorate eventually found in Adolf Hitler and his National Socialist Party. Similar conditions also benefited right-wing authoritarian regimes in Eastern Europe, ultimately leading to violent anti-Semitism and discrimination against ethnic minorities throughout the region."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -680,7 +680,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "After the World War I, the industrial production and the average income rapidly doubled in the US. The New York Stock Exchange was constantly rising, but when, in October 1929, some large investors began to shell their shares, a severe financial problem arose which led to the famous crash (= bankruptcy). By 1931, thousands of businesses had closed and thousands of people had lost their jobs. The crisis spread to Europe as well, as American banks withdrew the funds they had lent to European countries. The economic crisis was followed by a rapid decline in industrial and agricultural production, employment and trade. The effects of the economic crisis significantly upset the whole world. The magnitude and multidimensional nature of the economic crisis brought about various consequences and effects on European society as well as Europe’s political system. The great crisis ended at a different time for each country. Most countries tried to implement certain relief programs.  However, their political life went through turmoil, and, even worse, in some countries desperate citizens turned to demagogic nationalists, such as Adolf Hitler. The middle bourgeoisie, with the bankruptcy of their businesses, lost their economic status and became members of the proletariat. Thus, a social crisis arose which eventually was transformed into an ideological one. In Germany and Italy, due to the weakness of the old political system, the economic crisis and the unemployment, extreme ideologies emerged and soon diffused through societies. Nazism led by Adolf Hitler and fascism led  Benito Mussolini, who both seized power in Germany and Italy alike, became very fond amongst the people and promised to transform their countries into a superpower."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -693,7 +693,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "World War II is the largest war and the one that had the highest death toll - mostly civilians - in history. To date, it is believed that one of the main causes of the World War II - if not the most crucial - was the way World War I ended. It lasted a total of 6 years and 1 day (September 1, 1939 to September 2, 1945). Conducted almost anywhere in the world (Europe, Pacific, Atlantic, South East Asia, China, Middle East, Mediterranean, North Africa, Horn of Africa, Australia), World War II is often described as a \"total war\" in which millions of people lost their lives in mass executions, deportations and concentration camps or even died due to starvation, forced labour and bombing. Ruined cities, devastated economies, deep feelings of horror and despair were some of the consequences of the war, whilst for the first time in history new weapons of mass destruction were used (among them the atomic bomb). In 1945, when the war ended, a period of reorganization followed for the whole word. However, sadly, a new division began, known as the \"Cold War,\" which brought the United States and the USSR face to face, with rivalry once again affecting the world."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -706,7 +706,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "All countries conquered by the Axis powers during the World War II were severely tested whilst the conquered populations suffered from deprivation, looting, oppression and violence. Millions of people in Eastern Europe were particularly hard hit. By 1945, the Germans and their collaborators had killed about two out of three European Jews as part of the \"Final Solution\". The \"Final Solution\" was the Nazi policy of exterminating the Jews who had been transferred from the conquered countries to death camps. The same fate befell many prisoners of war from Eastern European countries, and other Europeans whom the Nazis considered \"subhuman\". The Nazis believed that the Aryan Germans were a biologically superior race, destined to subjugate Europe. Under the Nazi regime, millions of people were murdered through systematic social and ethnic cleansing. The German Nazi authorities, in addition to the Jews, turned against other \"racially / biologically inferior\" population groups because of their political views, ideology and sexual preferences. From the early years of the Nazi regime those deemed socially unacceptable were persecuted. Among them were Roma (Gypsies), people with disabilities, Polish and Soviet citizens, communists, socialists, Jehovah's Witnesses and homosexuals. The majority of these people died from confinement and hardship."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -719,7 +719,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "The brutality of the war revived the idea of creating an international organization that would settle differences between states by preventing new conflicts. In this context, in 1945 an international organization known as the United Nations (UN) was established with the participation of fifty-one states. All nations were to be represented in the plenary of the United Nations, but there was to be a smaller decision-making body, the Security Council, which consisted of 11 members initially and 17 later. Certain of these members were permanent (England, France, USA, China, and Soviet Union). These five countries were given the right to have the first say (dominant voice) in all decisions. However, power over major issues was given to the Security Council, but still no decision could be taken without the consent of the five permanent members of the Council. \r\nSome of the UN goals were: the preservation of peace, the protection of human rights, the guarantee of equal rights for all peoples, the care of refugees, the protection of the environment. The UN, however, became an early battleground between the powers, especially the United States and the Soviet Union. Although in some cases the UN achieved its goals, in certain other cases proved to be incapable of enforcing international law. The work of the United Nations in providing humanitarian aid and in rescuing cultural heritage has been and also continues to be important in our days."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -732,7 +732,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 "explanation",
                 "NATO is a military defense alliance of Western countries aiming at developing cooperation between member-countries in various fields (military, political, economic, social and educational), promoting at the same time geopolitical interests and preventing an armed attack against a member state. This alliance was signed in April 1949 in Washington by 12 European and North American countries (Belgium, Great Britain, France, Denmark, USA, Iceland, Italy, Canada, Luxembourg, Norway, Netherlands, Portugal). Today, NATO has 30 member states. They all decide on security issues in various areas based on democratic values and peacefully settle any disputes. \r\nThe European Economic Community (EEC), as the European Community was originally called, was founded on 25 March 1957 with the aim of establishing a Common Market with open borders between its members, allowing free transport of goods, persons, services and capital.  When in 1993 (Treaty of Maastricht) the European Union was founded, the EEC was renamed to European Community, and became one of the three pillars of the European Union. Eventually, in 2009 (Treaty of Lisbon) the European Community was fully absorbed by  theEuropean Union.\r\nInitially, in 1993, the European Union had 12 members with a common defense program and military policy as well as uniformity in matters of justice, asylum, free transportation within the Union, a common policy on industry, consumption and environmental protection, in accordance with the principles of the Treaty Maastricht. Since then, new amending treaties have extended European Union’s powers and gradually the number of its member states have been increased. The European Union currently has 27 members and is considered  to be the strongest union of states to date in world history, with economic, political, social and cultural aspirations."
             )
-            put("optionOne","A. TRUE")
+            put("optionOne","A. True")
             put("optionTwo", "B. False")
             put(
                 "question",
@@ -1000,7 +1000,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
             )
         }
         val values71= ContentValues().apply{
-            put("explanation","Η Σωστή παροιμία είναι 'Σαρανταπέντε Γιάννηδες ενός κοκκόρου' γνώση")
+            put("explanation","Η σωστή παροιμία είναι 'Σαρανταπέντε Γιάννηδες ενός κοκκόρου' γνώση")
             put("question", "Σαρανταπέντε Γιάννηδες ενός ... γνώση")
             put("optionOne","Α. Λαγού")
             put("optionTwo","Β. Κοκκόρου")
@@ -1010,7 +1010,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
             put("correctAns","2")
         }
         val values72= ContentValues().apply{
-            put("question", "Η Σωστή παροιμία είναι 'Σκύλος που γαβγίζει δεν ...")
+            put("question", "Η σωστή παροιμία είναι 'Σκύλος που γαβγίζει δεν ...")
             put("optionOne","Α. Δαγκώνει")
             put("optionTwo","Β. Τρομάζει")
             put("optionThree","Γ. Φοβίζει")
@@ -1046,7 +1046,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
             put("correctAns","1")
         }
         val values76= ContentValues().apply{
-            put("question", "Εγώ καλά παντρέφτηκα κι ας κλέει ...")
+            put("question", "Εγώ καλά παντρεύτηκα κι ας κλαίει ...")
             put("optionOne","Α. Ο γραμπρός")
             put("optionTwo","Β. Όποιος με πήρε")
             put("optionThree","Γ. Η νύφη")
@@ -1057,7 +1057,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
         val values77= ContentValues().apply{
             put("question", "Η γάτα για το ψάρι της, πούλησε ...")
             put("optionOne","Α. Και την ψυχή της")
-            put("optionTwo","Β. Τ'αμπέλι της")
+            put("optionTwo","Β. Τ' αμπέλι της")
             putNull("optionThree")
             putNull("optionFour")
             putNull("optionFive")
@@ -1271,7 +1271,7 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
             put("correctAns","3")
         }
         val values101= ContentValues().apply{
-            put("question", "Αγιά Μαρίνα με τα σύκα και Άγιος ‘Λιας με τα…")
+            put("question", "Αγιά Μαρίνα με τα σύκα και Άγιος Λιας με τα…")
             put("optionOne","Α. Καρύδια ")
             put("optionTwo","Β. Σταφύλια ")
             put("optionThree","Γ. Μύγδαλα")
@@ -1298,19 +1298,19 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
             put("correctAns","4")
         }
         val values104= ContentValues().apply{
-            put("question", "Δουλειά δεν είχε ο διάολος κι'έδερνε...")
-            put("optionOne","Α. Τα εγγόνια του ")
-            put("optionTwo","Β. Τα παιδία του ")
-            putNull("optionThree")
+            put("question", "Όσα δεν φτάνει η αλεπού...")
+            put("optionOne","Α. πηδαέι και τα πιάνει  ")
+            put("optionTwo","Β. τα κάνει κρεμαστάρια ")
+            put("optionThree","Γ. τ' αφήνει εκεί που είναι")
             putNull("optionFour")
             putNull("optionFive")
             put("correctAns","2")
         }
         val values105= ContentValues().apply{
-            put("question", "Θα γυρίσει ο τροχός, θα χορτάσει ...")
-            put("optionOne","Α. Κι' ο φτωχός ")
-            put("optionTwo","Β. Κι' ο νιος ")
-            putNull("optionThree")
+            put("question", "Στου κουφού την πόρτα...")
+            put("optionOne","Α. παρ' την πόρτα και φύγε ")
+            put("optionTwo","Β. όσο θέλεις βρόντα  ")
+            put("optionThree","Γ.  κανείς δεν θα σ' ανοίξει")
             putNull("optionFour")
             putNull("optionFive")
             put("correctAns","1")

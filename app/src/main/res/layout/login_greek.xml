@@ -40,7 +40,7 @@
         android:id="@+id/tv_app_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Serius, το απόλυτο παιχνίδι γνώσεων"
+        android:text="Sirius, το απόλυτο παιχνίδι γνώσεων"
         android:gravity="center"
         android:layout_marginTop="30dp"
         android:layout_marginBottom="30dp"
@@ -68,7 +68,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Καλωσορίσατε στο Serius"
+                android:text="Καλωσορίσατε στο Sirius"
                 android:textColor="#363A43"
                 android:textSize="30sp"
                 android:textStyle="bold"/>

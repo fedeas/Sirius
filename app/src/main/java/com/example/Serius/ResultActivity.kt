@@ -21,14 +21,17 @@ class ResultActivity : AppCompatActivity(){
         val final :Long
         name1.text=Consts.USER_NAME
         intent.getIntExtra(Consts.TOTAL_QUESTIONS,0)
+        val totalq1=Consts.TOTAL_QUESTIONS1
         val timerLeftInMillis = intent.getLongExtra(Consts.TIMER_LEFT, 0)
-        val timerLeftInSeconds = (timerLeftInMillis / 1000)+1 // convert to seconds
+        val timerLeftInMillis1= Consts.TIMER_LEFT1.toLong()
+        val timerLeftInSeconds = (timerLeftInMillis1 / 1000)+1 // convert to seconds
         val correctAns = intent.getIntExtra(Consts.CORRECT_ANSWERS,0)
+        val correctAns1=Consts.CORRECT_ANSWERS1.toInt()
         val total = findViewById<TextView>(R.id.tv_congs)
-        total.text= "You answered correct $correctAns out of ${Consts.TOTAL_QUESTIONS}"
+        total.text= "You answered correct $correctAns out of $totalq1"
         val score = findViewById<TextView>(R.id.tv_score)
-        if (correctAns!=0){
-        final=(30*correctAns+timerLeftInSeconds)
+        if (correctAns1!=0){
+        final=(30*correctAns1+timerLeftInSeconds)
         }
         else{final=0}
         score.text= "Your score is $final"

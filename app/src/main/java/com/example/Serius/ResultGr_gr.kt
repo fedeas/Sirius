@@ -23,14 +23,17 @@ class ResultGr_gr: AppCompatActivity(), View.OnClickListener {
         val final :Long
         name1.text=Consts.USER_NAME
         val totalq=intent.getIntExtra(Consts.TOTAL_QUESTIONS,0)
+        val totalq1=Consts.TOTAL_QUESTIONS1
+        val correctAns1=Consts.CORRECT_ANSWERS1.toInt()
         val timerLeftInMillis = intent.getLongExtra(Consts.TIMER_LEFT, 0)
-        val timerLeftInSeconds = (timerLeftInMillis / 1000)+1 // convert to seconds
+        val timerLeftInMillis1= Consts.TIMER_LEFT1.toLong()
+        val timerLeftInSeconds = (timerLeftInMillis1 / 1000)+1 // convert to seconds
         val correctAns = intent.getIntExtra(Consts.CORRECT_ANSWERS,0)
         val total = findViewById<TextView>(R.id.tv_congs)
-        total.text= "Απαντήσατε σωστά σε $correctAns απο τις $totalq ερωτήσεις"
+        total.text= "Απαντήσατε σωστά σε $correctAns1 απο τις $totalq1 ερωτήσεις"
         val score = findViewById<TextView>(R.id.tv_score)
-        if (correctAns!=0){
-            final=(30*correctAns+timerLeftInSeconds)
+        if (correctAns1!=0){
+            final=(30*correctAns1+timerLeftInSeconds)
         }
         else{final=0}
         score.text= "Το σκόρ σας είναι $final"
