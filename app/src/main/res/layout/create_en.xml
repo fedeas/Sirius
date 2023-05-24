@@ -12,6 +12,12 @@
         android:text="Create new session"
         android:textSize="24sp"
         android:textStyle="bold"/>
+    <EditText
+        android:id="@+id/sname"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Session name"
+        android:minHeight="48dp" />
 
     <!-- Question 1 -->
     <TextView
@@ -105,10 +111,22 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Submit"/>
-    <Button
-        android:id="@+id/btn_back"
+    <LinearLayout
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="back"/>
+        android:layout_height="wrap_content">
+        <Button
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+
+            android:text="Back"/>
+        <Button
+            android:id="@+id/btn_delete"
+            android:layout_marginLeft="50dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Delete session"/>
+    </LinearLayout>
+
 
 </LinearLayout>

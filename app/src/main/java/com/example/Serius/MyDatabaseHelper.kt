@@ -72,11 +72,11 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
         )
         db?.execSQL(
             "CREATE TABLE IF NOT EXISTS create_new_gr " +
-                    "(id INTEGER PRIMARY KEY AUTOINCREMENT,question TEXT, optionOne TEXT,optionTwo TEXT,optionThree TEXT,optionFour TEXT,optionFive TEXT,correctAns INTEGER,name TEXT)"
+                    "(id INTEGER PRIMARY KEY AUTOINCREMENT,sName TEXT, question TEXT, optionOne TEXT,optionTwo TEXT,optionThree TEXT,optionFour TEXT,optionFive TEXT,correctAns INTEGER,name TEXT)"
         )
         db?.execSQL(
             "CREATE TABLE IF NOT EXISTS create_new_en " +
-                    "(id INTEGER PRIMARY KEY AUTOINCREMENT,question TEXT, optionOne TEXT,optionTwo TEXT,optionThree TEXT,optionFour TEXT,optionFive TEXT,correctAns INTEGER,name TEXT)"
+                    "(id INTEGER PRIMARY KEY AUTOINCREMENT,sName TEXT, question TEXT, optionOne TEXT,optionTwo TEXT,optionThree TEXT,optionFour TEXT,optionFive TEXT,correctAns INTEGER,name TEXT)"
         )
 
 
