@@ -199,6 +199,7 @@ class create_en: AppCompatActivity(), View.OnClickListener {
         }
 
     }
+
     private fun hideKeyboard() {
         val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         imm.hideSoftInputFromWindow(sname.windowToken, 0)

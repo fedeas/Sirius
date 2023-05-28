@@ -15,6 +15,14 @@
             android:screenOrientation="portrait"
             android:exported="false" />
         <activity
+            android:name="com.example.Serius.selecten"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+        <activity
+            android:name="com.example.Serius.selectgr"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+        <activity
             android:name="com.example.Serius.ResultActivity_gr"
             android:screenOrientation="portrait"
             android:exported="false" />

@@ -78,7 +78,8 @@ class playS_en: AppCompatActivity(), View.OnClickListener  {
 
 
         val dbHelper = MyDatabaseHelper(applicationContext)
-        mQuestionsList= dbHelper.playS_en(Consts.USER_NAME)
+        intent.getStringExtra(Consts.SNAME)
+        mQuestionsList= dbHelper.playS_en(Consts.USER_NAME,Consts.SNAME)
 
         val questionListNew = mQuestionsList!![mCurrentPos - 1]
         textView3?.visibility=View.VISIBLE

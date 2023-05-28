@@ -80,7 +80,7 @@ class menu_gr : AppCompatActivity(), View.OnClickListener {
                 if (count == 0) {
                     Toast.makeText(this,"Δεν έχετε δημιουργήσει κάποιο παιχνίδι ακόμα", Toast.LENGTH_SHORT).show()
                 } else {
-                    val intent = Intent(this, playS_gr::class.java)
+                    val intent = Intent(this, selectgr::class.java)
                     startActivity(intent)
                     finish()
                 }

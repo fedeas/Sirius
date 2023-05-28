@@ -9,4 +9,5 @@ object Consts {
     var CORRECT_ANSWERS1: String = "correct_answers"
     var TIMER_LEFT1: String = "timer_left"
     var SCORE :String= "Score"
+    var SNAME :String = "session name"
 }

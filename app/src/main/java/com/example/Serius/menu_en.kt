@@ -76,7 +76,7 @@ class menu_en : AppCompatActivity(), View.OnClickListener {
                 if (count == 0) {
                     Toast.makeText(this,"You haven't created any sessions yet", Toast.LENGTH_SHORT).show()
                 } else {
-                    val intent = Intent(this, playS_en::class.java)
+                    val intent = Intent(this, selecten::class.java)
                     startActivity(intent)
                     finish()
                 }

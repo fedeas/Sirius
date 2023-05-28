@@ -1878,10 +1878,20 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
         return rwList3
     }
     @SuppressLint("Range")
-    fun playS_en(username: String):ArrayList<greekLangB> {
+    fun playS_en(username: String, session: String): ArrayList<greekLangB> {
         val rwList3 = ArrayList<greekLangB>()
         val db = this.readableDatabase
-        val cursor3 = db.rawQuery("SELECT * FROM create_new_en WHERE name=?", arrayOf(username))
+
+        val sName = "matching_sName"
+        val name = "matching_name"
+
+        val whereClause = "sName = ? AND name = ?"
+        val whereArgs = arrayOf(Consts.SNAME, Consts.USER_NAME)
+        Log.d("sname is", "Retrieved data count: ${Consts.SNAME}")
+
+        val cursor3 = db.query("create_new_en", null, whereClause, whereArgs, null, null, null)
+
+        if (cursor3 != null && cursor3.count > 0) {
         if (cursor3.moveToFirst()) {
             do {
                 val id3 = cursor3.getInt(cursor3.getColumnIndex("id"))
@@ -1908,18 +1918,25 @@ class MyDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NA
                 )
                 rwList3.add(myDataObject3)
             } while (cursor3.moveToNext())
-        }
+        }}
 
         cursor3.close()
         db.close()
 
+        // Debug logging
+        Log.d("Database", "Retrieved data count: ${rwList3.size}")
+        rwList3.forEach { dataObject ->
+            Log.d("Database", "Data Object: $dataObject")
+        }
+
         return rwList3
     }
+
     @SuppressLint("Range")
-    fun playS_gr(username: String):ArrayList<greekLangB> {
+    fun playS_gr(username: String,session: String):ArrayList<greekLangB> {
         val rwList3 = ArrayList<greekLangB>()
         val db = this.readableDatabase
-        val cursor3 = db.rawQuery("SELECT * FROM create_new_gr WHERE name=?", arrayOf(username))
+        val cursor3 = db.rawQuery("SELECT * FROM create_new_gr WHERE name=? AND sName=?", arrayOf(username,session))
         if (cursor3.moveToFirst()) {
             do {
                 val id3 = cursor3.getInt(cursor3.getColumnIndex("id"))
